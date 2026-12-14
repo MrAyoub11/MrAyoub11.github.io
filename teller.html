@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIVO 2026 – Interventieteller</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e63946">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3350;
+  --accent: #e63946;
+  --green: #2dc653;
+  --text: #e8eaf0;
+  --muted: #8891b0;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; min-height: 100vh; padding-bottom: 90px; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; z-index: 200; padding-bottom: env(safe-area-inset-bottom); }
+.bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 10px 4px 8px; text-decoration: none; color: var(--muted); font-size: 0.65rem; font-weight: 600; gap: 4px; }
+.bottom-nav a .icon { font-size: 1.3rem; }
+.bottom-nav a.active { color: var(--accent); }
+
+.page-header { background: linear-gradient(160deg, var(--surface) 0%, var(--bg) 100%); border-bottom: 1px solid var(--border); padding: 32px 20px 24px; text-align: center; }
+.page-header h1 { font-size: 1.5rem; font-weight: 800; }
+.page-header h1 span { color: var(--accent); }
+.page-header p { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+
+.wrap { max-width: 600px; margin: 0 auto; padding: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+.add-row { display: flex; gap: 8px; }
+.add-row input { flex: 1; min-width: 0; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font: inherit; color-scheme: dark; }
+.btn { border: none; border-radius: 10px; padding: 12px 16px; font: inherit; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+.err { color: var(--accent); font-size: 0.8rem; margin-top: 8px; min-height: 1em; }
+
+.stats { display: flex; gap: 8px; }
+.stat { flex: 1; background: var(--surface2); border-radius: 10px; padding: 10px; text-align: center; }
+.stat b { display: block; font-size: 1.4rem; }
+.stat span { font-size: 0.7rem; color: var(--muted); }
+
+.sort { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; font-size: 0.8rem; color: var(--muted); }
+.sort button { padding: 7px 14px; border-radius: 50px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+.sort button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.day { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.day.today { border-color: var(--green); }
+.day .date { flex: 1; min-width: 0; }
+.day .date b { display: block; font-size: 0.95rem; text-transform: capitalize; }
+.day .date span { font-size: 0.72rem; color: var(--muted); }
+.counter { display: flex; align-items: center; gap: 6px; }
+.counter button { width: 40px; height: 40px; border-radius: 10px; border: none; font-size: 1.3rem; font-weight: 800; cursor: pointer; }
+.counter .min { background: var(--surface2); color: var(--text); }
+.counter .plus { background: var(--green); color: #0b2814; }
+.counter .n { min-width: 36px; text-align: center; font-size: 1.4rem; font-weight: 800; }
+.del { background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 6px; }
+.empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>🔢 <span>Interventies</span></h1>
+  <p>Tel het aantal interventies per dag – lokaal bewaard</p>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <div class="add-row">
+      <input type="date" id="dateInput">
+      <button class="btn" onclick="addDay()">+ Dag</button>
+    </div>
+    <div class="err" id="err"></div>
+    <div class="stats">
+      <div class="stat"><b id="statDays">0</b><span>dagen</span></div>
+      <div class="stat"><b id="statTotal">0</b><span>interventies</span></div>
+      <div class="stat"><b id="statAvg">0</b><span>gemiddeld/dag</span></div>
+    </div>
+  </div>
+
+  <div class="sort">
+    Sorteer:
+    <button id="sort-date" onclick="setSort('date')">📅 Datum</button>
+    <button id="sort-count" onclick="setSort('count')">🔢 Aantal</button>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<nav class="bottom-nav">
+  <a href="tools.html"><span class="icon">🛠️</span>Tools</a>
+  <a href="staande-orders.html"><span class="icon">🚨</span>Protocollen</a>
+  <a href="PIVO-Cursus-Samenvatting.html"><span class="icon">📚</span>Samenvatting</a>
+  <a href="planning.html"><span class="icon">📅</span>Planning</a>
+  <a href="teller.html" class="active"><span class="icon">🔢</span>Teller</a>
+</nav>
+
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+const KEY = 'interventieTeller';
+// days: { 'YYYY-MM-DD': count }
+let days = {};
+let sort = { by: 'date', desc: true };
+
+function load() {
+  try {
+    days = JSON.parse(localStorage.getItem(KEY)) || {};
+    sort = JSON.parse(localStorage.getItem(KEY + 'Sort')) || sort;
+  } catch (e) {}
+}
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(days));
+    localStorage.setItem(KEY + 'Sort', JSON.stringify(sort));
+  } catch (e) {}
+}
+
+const pad = n => String(n).padStart(2, '0');
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtDate = iso => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+};
+
+function addDay() {
+  const val = document.getElementById('dateInput').value;
+  const err = document.getElementById('err');
+  if (!val) { err.textContent = 'Kies eerst een datum.'; return; }
+  if (val in days) { err.textContent = 'Deze dag bestaat al.'; return; }
+  err.textContent = '';
+  days[val] = 0;
+  save(); render();
+}
+
+function change(iso, delta) {
+  days[iso] = Math.max(0, days[iso] + delta);
+  save(); render();
+}
+
+function removeDay(iso) {
+  if (!confirm(`${fmtDate(iso)} verwijderen (${days[iso]} interventies)?`)) return;
+  delete days[iso];
+  save(); render();
+}
+
+// Tapping the active sort button flips the direction
+function setSort(by) {
+  if (sort.by === by) sort.desc = !sort.desc;
+  else sort = { by, desc: true };
+  save(); render();
+}
+
+function render() {
+  const today = isoDate(new Date());
+  const keys = Object.keys(days).sort((a, b) => {
+    const r = sort.by === 'count' ? (days[a] - days[b]) || a.localeCompare(b) : a.localeCompare(b);
+    return sort.desc ? -r : r;
+  });
+
+  ['date', 'count'].forEach(by => {
+    const b = document.getElementById('sort-' + by);
+    b.classList.toggle('active', sort.by === by);
+    b.textContent = (by === 'date' ? '📅 Datum' : '🔢 Aantal') + (sort.by === by ? (sort.desc ? ' ↓' : ' ↑') : '');
+  });
+
+  const total = keys.reduce((s, k) => s + days[k], 0);
+  document.getElementById('statDays').textContent = keys.length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statAvg').textContent = keys.length ? (total / keys.length).toFixed(1).replace('.', ',') : 0;
+
+  document.getElementById('list').innerHTML = keys.length ? keys.map(k => `
+    <div class="day${k === today ? ' today' : ''}">
+      <div class="date"><b>${fmtDate(k)}</b>${k === today ? '<span>Vandaag</span>' : ''}</div>
+      <div class="counter">
+        <button class="min" onclick="change('${k}',-1)" aria-label="Min 1">−</button>
+        <span class="n">${days[k]}</span>
+        <button class="plus" onclick="change('${k}',1)" aria-label="Plus 1">+</button>
+      </div>
+      <button class="del" onclick="removeDay('${k}')" aria-label="Dag verwijderen">🗑️</button>
+    </div>`).join('') : '<div class="empty">Nog geen dagen. Kies een datum en tik op "+ Dag".</div>';
+}
+
+document.getElementById('dateInput').value = isoDate(new Date());
+load();
+render();
+</script>
+</body>
+</html>

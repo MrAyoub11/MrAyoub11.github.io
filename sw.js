@@ -1,10 +1,11 @@
-const CACHE = 'pivo-v5';
+const CACHE = 'pivo-v6';
 const ASSETS = [
   './',
   './tools.html',
   './staande-orders.html',
   './PIVO-Cursus-Samenvatting.html',
   './planning.html',
+  './teller.html',
   './manifest.json'
 ];
 
