@@ -62,8 +62,9 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 .del { background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 6px; }
 .empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 0; }
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="counter-page" data-title="Interventies" data-subtitle="Teller per dag">
 
 <header class="page-header">
   <h1>🔢 <span>Interventies</span></h1>
@@ -191,5 +192,6 @@ document.getElementById('dateInput').value = isoDate(new Date());
 load();
 render();
 </script>
+<script src="app.js"></script>
 </body>
 </html>

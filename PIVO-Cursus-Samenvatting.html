@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -416,8 +416,9 @@
   }
   .step .sn { background: var(--blue); color: #fff; border-radius: 50%; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700; flex-shrink: 0; }
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="course-page" data-title="Cursus" data-subtitle="Samenvatting hoofdstukken 1–13">
 
 <button id="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">☰</button>
 <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
@@ -1944,23 +1945,6 @@ window.addEventListener('scroll', () => {
 // Service Worker
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-// Dark mode
-function toggleDark() {
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const next = isDark ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('pivo_theme', next);
-  document.getElementById('darkBtn').textContent = next === 'dark' ? '☀️ Licht' : '🌙 Donker';
-}
-(function() {
-  const saved = localStorage.getItem('pivo_theme');
-  if (saved) {
-    document.documentElement.setAttribute('data-theme', saved);
-    const btn = document.getElementById('darkBtn');
-    if (btn) btn.textContent = saved === 'dark' ? '☀️ Licht' : '🌙 Donker';
-  }
-})();
-
 // Font size
 let fontSize = parseInt(localStorage.getItem('pivo_font') || '0');
 applyFont();
@@ -1989,5 +1973,6 @@ function applyFont() {
   <a href="teller.html"><span class="icon">🔢</span>Teller</a>
 </nav>
 
+<script src="app.js"></script>
 </body>
 </html>

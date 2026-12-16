@@ -274,8 +274,9 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 .main-search-wrap input:focus { border-color: var(--accent2); }
 .main-search-wrap::before { content: "🔍"; position: absolute; left: 18px; top: 50%; transform: translateY(-50%); }
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="tools-page" data-title="PIVO 2026" data-subtitle="Hulpmiddelen voor de ambulancier">
 
 <div class="page-header">
   <h1>🚑 PIVO <span>2026</span></h1>
@@ -296,75 +297,51 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 
 <!-- ════════════════════════════════════ TOOLS OVERVIEW ════════════════════════════════════ -->
 <div class="tab-panel active" id="panel-tools">
-  <div class="sec-title">Snelkoppelingen</div>
-  <div class="two-col">
-    <a href="staande-orders.html" style="text-decoration:none">
-      <div class="box red" style="cursor:pointer">
-        <h3>🚨 Staande Orders</h3>
-        <p style="font-size:0.8rem;color:var(--muted)">Protocollen O01–O29</p>
-      </div>
-    </a>
-    <a href="PIVO-Cursus-Samenvatting.html" style="text-decoration:none">
-      <div class="box blue" style="cursor:pointer">
-        <h3>📚 Samenvatting</h3>
-        <p style="font-size:0.8rem;color:var(--muted)">Hoofdstukken 1–13</p>
-      </div>
-    </a>
-  </div>
+  <div class="home">
+    <a class="home-search" href="#zoeken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Zoek in protocollen en cursus…</a>
 
-  <div class="sec-title">Checklists & Tools</div>
-  <div class="two-col">
-    <div class="box green" style="cursor:pointer" onclick="switchTab('abcde')">
-      <h3>✅ ABCDE Checklist</h3>
-      <p style="font-size:0.8rem;color:var(--muted)">Stap-voor-stap bij interventie</p>
+    <div class="group-title">Naslag</div>
+    <div class="list">
+      <a class="row" href="staande-orders.html"><span class="row-icon ic-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span class="row-text"><b>Staande orders</b><span>Protocollen O01–O29</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="PIVO-Cursus-Samenvatting.html"><span class="row-icon ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span><span class="row-text"><b>Cursus samenvatting</b><span>Hoofdstukken 1–13</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#afk"><span class="row-icon ic-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="row-text"><b>Afkortingen</b><span>Termen en afkortingen</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
     </div>
-    <div class="box orange" style="cursor:pointer" onclick="switchTab('sample')">
-      <h3>📋 SAMPLE / OPQRST</h3>
-      <p style="font-size:0.8rem;color:var(--muted)">Anamnese invullen</p>
-    </div>
-    <div class="box blue" style="cursor:pointer" onclick="switchTab('vitals')">
-      <h3>💓 Vitale normen</h3>
-      <p style="font-size:0.8rem;color:var(--muted)">Per leeftijdsgroep</p>
-    </div>
-    <div class="box" style="cursor:pointer" onclick="switchTab('houdingen')">
-      <h3>🧍 Houdingen</h3>
-      <p style="font-size:0.8rem;color:var(--muted)">Welke houding wanneer</p>
-    </div>
-    <div class="box blue" style="cursor:pointer" onclick="switchTab('radio')">
-      <h3>📻 Radiocodes</h3>
-      <p style="font-size:0.8rem;color:var(--muted)">Statusmeldingen 2–7</p>
-    </div>
-  </div>
 
-  <div class="sec-title">Snelreferentie</div>
-  <div class="box">
-    <h3>⚡ ABC herinnering</h3>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <div style="flex:1;min-width:120px;background:var(--surface);border-radius:8px;padding:10px;text-align:center">
-        <div style="font-size:1.5rem;font-weight:800;color:var(--accent)">A</div>
-        <div style="font-size:0.72rem;color:var(--muted)">Ademweg vrij?</div>
-        <div style="font-size:0.78rem;margin-top:4px">Hoofd kantelen<br>Kin heffen</div>
-      </div>
-      <div style="flex:1;min-width:120px;background:var(--surface);border-radius:8px;padding:10px;text-align:center">
-        <div style="font-size:1.5rem;font-weight:800;color:#7ab8d4">B</div>
-        <div style="font-size:0.72rem;color:var(--muted)">Ademt de patiënt?</div>
-        <div style="font-size:0.78rem;margin-top:4px">Kijk – Luister<br>Voel (10 sec)</div>
-      </div>
-      <div style="flex:1;min-width:120px;background:var(--surface);border-radius:8px;padding:10px;text-align:center">
-        <div style="font-size:1.5rem;font-weight:800;color:#5de88a">C</div>
-        <div style="font-size:0.72rem;color:var(--muted)">Circulatie?</div>
-        <div style="font-size:0.78rem;margin-top:4px">Pols halsslagader<br>Bloedingen</div>
-      </div>
+    <div class="group-title">Op interventie</div>
+    <div class="list">
+      <a class="row" href="#abcde"><span class="row-icon ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="row-text"><b>ABCDE checklist</b><span>Stap voor stap afvinken</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#sample"><span class="row-icon ic-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span><span class="row-text"><b>SAMPLE / OPQRST</b><span>Anamnese invullen</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#vitals"><span class="row-icon ic-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-4 4 8 2-4h6"/></svg></span><span class="row-text"><b>Vitale normen</b><span>Per leeftijdsgroep</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#houdingen"><span class="row-icon ic-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M9 21l3-7 3 7"/></svg></span><span class="row-text"><b>Houdingen</b><span>Welke houding wanneer</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#mug"><span class="row-icon ic-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M12 5v3"/><path d="M5 12a7 4 0 0 0 14 0 7 4 0 0 0-14 0z"/><path d="M8 16l-1 3M16 16l1 3M5 19h14"/></svg></span><span class="row-text"><b>MUG-indicaties</b><span>Wanneer MUG vragen</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="#radio"><span class="row-icon ic-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M7 8 17 3"/><circle cx="15" cy="14.5" r="2.5"/><path d="M7 13h3M7 16h3"/></svg></span><span class="row-text"><b>Radiocodes</b><span>Statusmeldingen en oproepen</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
     </div>
-  </div>
 
-  <div class="box red" style="margin-top:12px">
-    <h3>🫀 CPR snel</h3>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:0.83rem">
-      <div><span style="color:var(--accent);font-weight:700">30:2</span><br><span style="color:var(--muted)">Compressies:beademing</span></div>
-      <div><span style="color:var(--accent);font-weight:700">5–6 cm</span><br><span style="color:var(--muted)">Diepte</span></div>
-      <div><span style="color:var(--accent);font-weight:700">100–120</span><br><span style="color:var(--muted)">Per minuut</span></div>
-      <div><span style="color:var(--accent);font-weight:700">AED</span><br><span style="color:var(--muted)">Zo snel mogelijk</span></div>
+    <div class="group-title">Mijn dienst</div>
+    <div class="list">
+      <a class="row" href="planning.html"><span class="row-icon ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="row-text"><b>Planning</b><span>Shiften in je agenda zetten</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="row" href="teller.html"><span class="row-icon ic-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span class="row-text"><b>Interventieteller</b><span>Aantal interventies per dag</span></span><span class="row-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    </div>
+
+    <div class="group-title">Snelreferentie</div>
+    <div class="quick">
+      <div class="quick-card">
+        <h4>ABC</h4>
+        <dl>
+          <dt style="color:var(--accent)">A</dt><dd>Ademweg vrij? Hoofd kantelen, kin heffen</dd>
+          <dt style="color:var(--accent2)">B</dt><dd>Ademhaling: kijk, luister, voel (10 s)</dd>
+          <dt style="color:var(--green)">C</dt><dd>Pols halsslagader, bloedingen</dd>
+        </dl>
+      </div>
+      <div class="quick-card">
+        <h4>CPR</h4>
+        <dl>
+          <dt>30:2</dt><dd>Compressies : beademing</dd>
+          <dt>5–6 cm</dt><dd>Diepte</dd>
+          <dt>100–120</dt><dd>Per minuut</dd>
+          <dt>AED</dt><dd>Zo snel mogelijk</dd>
+        </dl>
+      </div>
     </div>
   </div>
 </div>
@@ -756,7 +733,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 <!-- ════════════════════════════════════ ZOEKEN ════════════════════════════════════ -->
 <div class="tab-panel" id="panel-zoeken">
   <div class="main-search-wrap">
-    <input type="text" id="globalSearch" placeholder="Zoek in alle pagina's..." oninput="doSearch(this.value)" autofocus>
+    <input type="text" id="globalSearch" placeholder="Zoek in alle pagina's..." oninput="doSearch(this.value)">
   </div>
   <div id="searchResults" style="margin-top:16px">
     <div class="search-empty">Typ een zoekterm om te zoeken in de samenvatting en staande orders</div>
@@ -908,15 +885,34 @@ if ('serviceWorker' in navigator) {
 }
 
 // ── TABS ──
-function switchTab(id) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('panel-' + id).classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(b => {
-    if (b.getAttribute('onclick').includes("'" + id + "'")) b.classList.add('active');
-  });
+const TAB_TITLES = {
+  abcde: 'ABCDE checklist', sample: 'SAMPLE / OPQRST', vitals: 'Vitale normen',
+  houdingen: 'Houdingen', afk: 'Afkortingen', zoeken: 'Zoeken', mug: 'MUG-indicaties', radio: 'Radiocodes'
+};
+function showTab(id) {
+  if (!document.getElementById('panel-' + id)) id = 'tools';
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  if (window.pivoSetTitle) {
+    if (id === 'tools') { pivoSetTitle(document.body.dataset.title, document.body.dataset.subtitle); pivoSetBack(null); }
+    else { pivoSetTitle(TAB_TITLES[id] || id); pivoSetBack(() => history.length > 1 && location.hash ? history.back() : switchTab('tools')); }
+  }
   window.scrollTo(0, 0);
+  if (id === 'zoeken') setTimeout(() => document.getElementById('globalSearch').focus(), 50);
 }
+function switchTab(id) {
+  const hash = id === 'tools' ? '' : '#' + id;
+  if (location.hash !== hash) history.pushState(null, '', hash || location.pathname);
+  showTab(id);
+}
+window.addEventListener('popstate', () => showTab(location.hash.slice(1) || 'tools'));
+window.addEventListener('DOMContentLoaded', () => showTab(location.hash.slice(1) || 'tools'));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && document.getElementById('panel-' + a.getAttribute('href').slice(1))) {
+    e.preventDefault();
+    switchTab(a.getAttribute('href').slice(1));
+  }
+});
 
 // ── CHECKLIST ──
 function toggleCheck(item) {
@@ -1077,5 +1073,6 @@ function applyFont() {
   document.documentElement.style.fontSize = base + 'px';
 }
 </script>
+<script src="app.js"></script>
 </body>
 </html>

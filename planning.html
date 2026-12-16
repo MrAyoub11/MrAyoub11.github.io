@@ -71,8 +71,9 @@ textarea { width: 100%; min-height: 150px; background: var(--surface2); color: v
 .btn.google { background: #4285f4; }
 .btn.outlook { background: #0078d4; }
 </style>
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="planning-page" data-title="Planning" data-subtitle="Shiften naar je agenda">
 
 <header class="page-header">
   <h1>📅 <span>Planning</span></h1>
@@ -272,5 +273,6 @@ let saved = sharedText;
 try { saved = saved || localStorage.getItem('planningText'); } catch (e) {}
 if (saved) { document.getElementById('input').value = saved; parseAndRender(); }
 </script>
+<script src="app.js"></script>
 </body>
 </html>
