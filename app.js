@@ -40,7 +40,7 @@
   const bar = document.createElement('header');
   bar.className = 'appbar';
   bar.innerHTML =
-    `<button class="appbar-btn back" hidden aria-label="Terug">${svg('back')}<span>Home</span></button>` +
+    `<button class="appbar-btn back" hidden aria-label="Terug">${svg('back')}<span>Terug</span></button>` +
     `<div class="appbar-title"></div>` +
     (window.toggleSidebar ? `<button class="appbar-btn toc" aria-label="Hoofdstukken">${svg('menu')}</button>` : '') +
     `<button class="appbar-btn font" aria-label="Tekstgrootte">${svg('text')}</button>`;

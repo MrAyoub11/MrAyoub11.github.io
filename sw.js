@@ -1,4 +1,4 @@
-const CACHE = 'pivo-v7';
+const CACHE = 'pivo-v8';
 const ASSETS = [
   './',
   './tools.html',
