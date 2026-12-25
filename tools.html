@@ -941,6 +941,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
     <li class="afk-item"><span class="afk-code">ECG</span><span class="afk-def">ElectroCardioGram</span></li>
     <li class="afk-item"><span class="afk-code">FAST</span><span class="afk-def">Face – Arm – Speech – Time (screeningstest CVA)</span></li>
     <li class="afk-item"><span class="afk-code">GCS</span><span class="afk-def">Glasgow Coma Scale – bewustzijnsscore (max 15)</span></li>
+    <li class="afk-item"><span class="afk-code">HA01</span><span class="afk-def">Doorverwijsbrief van de dokter om naar een specifiek ziekenhuis te gaan</span></li>
     <li class="afk-item"><span class="afk-code">HC 112</span><span class="afk-def">HulpCentrum 112 – Belgisch noodnummer coördinatiecentrum</span></li>
     <li class="afk-item"><span class="afk-code">IO</span><span class="afk-def">Intra-Osseaal – injectie via botmerg (als IV niet lukt)</span></li>
     <li class="afk-item"><span class="afk-code">IV</span><span class="afk-def">Intra-Veneus – rechtstreeks in de ader</span></li>
@@ -963,6 +964,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
     <li class="afk-item"><span class="afk-code">TETRA</span><span class="afk-def">TErrestrial Trunked RAdio – digitaal radiocommunicatieprotocol (ASTRID)</span></li>
     <li class="afk-item"><span class="afk-code">TLO</span><span class="afk-def">Totaal Lichaamoppervlak verbrand (% bij brandwonden – Wallace-regel)</span></li>
     <li class="afk-item"><span class="afk-code">VF</span><span class="afk-def">Ventrikelfibrillatie – chaotisch hartritme, behandelbaar met AED</span></li>
+    <li class="afk-item"><span class="afk-code">VKO</span><span class="afk-def">Verkeersongeval</span></li>
     <li class="afk-item"><span class="afk-code">VT</span><span class="afk-def">Ventriculaire Tachycardie – versneld ventrikelritme</span></li>
     <li class="afk-item"><span class="afk-code">WAPA</span><span class="afk-def">Wakker – Aanspreekbaar – Pijnreactief – Areactief (bewustzijnsschaal)</span></li>
   </ul>
@@ -1063,12 +1065,12 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
     <p style="color:var(--muted);font-size:0.8rem;margin-bottom:16px;">Statusmeldingen naar de dispatching</p>
   </div>
   <div style="margin:0 16px 12px;display:flex;flex-direction:column;gap:8px;">
-    <div class="radio-row"><span class="radio-code">2</span><span>Vertrek</span></div>
-    <div class="radio-row"><span class="radio-code">3</span><span>Ter plaatse</span></div>
+    <div class="radio-row"><span class="radio-code">2</span><span>Vertrek<span class="mug-note">Vertrek richting interventie</span></span></div>
+    <div class="radio-row"><span class="radio-code">3</span><span>Ter plaatse<span class="mug-note">Aankomst op interventie</span></span></div>
     <div class="radio-row unused"><span class="radio-code">4</span><span>Wordt niet gebruikt<span class="mug-note">Via radio, bv: "Ziekenwagen Borgerhout 1, patiënt naar Cadix"</span></span></div>
     <div class="radio-row"><span class="radio-code">5</span><span>Aankomst ziekenhuis</span></div>
-    <div class="radio-row"><span class="radio-code">6</span><span>Vertrek radiofonisch</span></div>
-    <div class="radio-row"><span class="radio-code">7</span><span>Terug standplaats</span></div>
+    <div class="radio-row"><span class="radio-code">6</span><span>Vertrek radiofonisch<span class="mug-note">Radiofonisch terug naar eigen standplaats</span></span></div>
+    <div class="radio-row"><span class="radio-code">7</span><span>Terug op standplaats<span class="mug-note">Terug beschikbaar op eigen standplaats</span></span></div>
   </div>
 
   <div style="margin:0 16px 12px;">
@@ -1077,6 +1079,20 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
       <div class="mug-item"><b>Politie / MUG bijstand vragen</b><span class="radio-quote">"Ziekenwagen #plaats, vraag 112 Antwerpen over"</span></div>
       <div class="mug-item"><b>Vertrek richting ziekenhuis</b><span class="radio-quote">"Ziekenwagen #plaats, met 1 patiënt richting #ziekenhuis"</span></div>
       <div class="mug-item"><b>Bij overlijden</b><span class="radio-quote">"Ziekenwagen #plaats, code 20, radiofonisch terug naar standplaats"</span></div>
+      <div class="mug-item"><b>Tanken of eten halen</b><span class="radio-quote">"112 #regio, ziekenwagen #naam vraagt u over"</span><span class="radio-quote">"Ziekenwagen #naam, radiofonisch in eigen sector"</span></div>
+    </div>
+
+    <div class="box red">
+      <h3>🔴 Rode knop: onveilige of agressieve situatie</h3>
+      <div class="mug-item">Verwittigt de noodcentrale, die dan kan <b>meeluisteren</b>.</div>
+      <div class="mug-item">Je radio maakt <b>geen geluid meer</b>: je hoort geen antwoord.</div>
+      <div class="mug-item">Zeg zo duidelijk mogelijk wat de situatie is en wat je nodig hebt.<span class="radio-quote">"Hulp nodig"</span><span class="radio-quote">"Politiebijstand gevraagd"</span></div>
+    </div>
+
+    <div class="box orange">
+      <h3>🚒 Brandweer vragen</h3>
+      <div class="mug-item">Vermeld altijd:<ul class="plain" style="margin:4px 0 0"><li>De <b>verdieping</b></li><li><b>Horizontale</b> of <b>verticale</b> evacuatie</li></ul></div>
+      <div class="mug-item"><b>Voorbeeld</b><span class="radio-quote">"Ziekenwagen #naam, vraagt brandweer voor horizontale evacuatie van het 11de verdiep"</span></div>
     </div>
   </div>
 </div>
@@ -1302,6 +1318,7 @@ const INDEX = [
   { title: 'Zuurstoftoediening', source: 'Schema', url: '#zuurstof', text: 'zuurstof O2 SpO2 saturatie bril NR-masker non-rebreather 100% 94-98 88-92 COPD fles bar debiet flesduur' },
   { title: 'NEXUS-criteria', source: 'Schema', url: '#nexus', text: 'nexus spinale immobilisatie wervelkolom nek MILS schepbrancard headblocks vacuümmatras penetrerend trauma' },
   { title: 'Glasgow Coma Scale berekenen', source: 'Schema', url: '#gcs', text: 'GCS glasgow coma score bewustzijn ogen spraak beweging berekenen' },
+  { title: 'Radiocodes en oproepen', source: 'Hulpmiddel', url: '#radio', text: 'radio status code rode knop noodknop agressie onveilig politie brandweer evacuatie verdieping tanken eten eigen sector 112' },
   { title: 'CPR per leeftijdsgroep', source: 'Hulpmiddel', url: '#vitals', text: 'CPR reanimatie zuigeling baby 15:2 2-duimenmethode kind volwassene 30:2 diepte' },
   // Samenvatting
   { title: 'Het Menselijk Lichaam', source: 'Samenvatting H1', url: 'PIVO-Cursus-Samenvatting.html#hfst1', text: 'zenuwstelsel hersenen ruggenmerg ademhalingsstelsel hart bloedvaten WAPA anatomie fysiologie alveoli cyanose' },

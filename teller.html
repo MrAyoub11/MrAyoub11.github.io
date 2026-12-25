@@ -61,6 +61,34 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 .counter .n { min-width: 36px; text-align: center; font-size: 1.4rem; font-weight: 800; }
 .del { background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 6px; }
 .empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 0; }
+
+.mail-open { width: 100%; margin-top: 12px; background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.mail-open:disabled { opacity: 0.5; cursor: default; }
+dialog { margin: auto; width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 0; overflow: auto; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+.dlg { padding: 16px; }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; }
+.dlg-head h2 { font-size: 1.05rem; }
+.dlg-head button, .dlg-sub button { background: none; border: none; color: #8fb6fb; font: inherit; font-weight: 600; padding: 10px 4px; cursor: pointer; }
+.dlg label.f { display: block; font-size: 0.78rem; color: var(--muted); }
+.dlg input[type="text"] { width: 100%; padding: 11px 12px; font: inherit; font-size: 1rem; }
+.dlg label.f input { margin-top: 6px; }
+.dlg-sub { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 0.85rem; color: var(--muted); }
+.m-row { padding: 8px 12px; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.m-row.on { border-color: var(--accent2, #4c8bf5); }
+.m-top { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 0.95rem; font-weight: 600; }
+.m-top > span { flex: 1; min-width: 0; }
+.m-top small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.m-top input { width: 22px; height: 22px; flex-shrink: 0; accent-color: #4c8bf5; }
+.m-opt { display: flex; gap: 8px; padding: 6px 0 4px; }
+.m-row:not(.on) .m-opt { display: none; }
+.m-opt select { flex: 1; min-width: 0; background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; height: 44px; padding: 0 8px; font: inherit; font-size: 0.9rem; }
+.m-opt select.sh { flex: 0 0 84px; }
+.dlg .m-opt input { flex: 0 0 84px; width: 84px; text-align: right; }
+.m-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.88rem; line-height: 1.5; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin: 6px 0 0; }
+.m-act { display: flex; gap: 8px; }
+.m-act .btn:first-child { flex: 1; }
+.btn.sec { background: var(--surface2); color: var(--text); }
 </style>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -83,6 +111,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
       <div class="stat"><b id="statTotal">0</b><span>interventies</span></div>
       <div class="stat"><b id="statAvg">0</b><span>gemiddeld/dag</span></div>
     </div>
+    <button class="btn mail-open" id="mailOpen" onclick="openMail()">✉️ Vergoeding mailen</button>
   </div>
 
   <div class="sort">
@@ -93,6 +122,19 @@ body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', syste
 
   <div id="list"></div>
 </main>
+
+<dialog id="mailDlg" aria-labelledby="mailTitle">
+  <div class="dlg">
+    <div class="dlg-head"><h2 id="mailTitle">Vergoeding mailen</h2><button onclick="mailDlg.close()">Sluiten</button></div>
+    <label class="f">Je naam<input type="text" id="mailName" autocomplete="name" oninput="saveMail()"></label>
+    <div class="dlg-sub"><span>Kies de dagen</span><button id="mailAll" onclick="toggleAllMail()">Alles</button></div>
+    <div id="mailDays"></div>
+    <div class="dlg-sub"><span>Voorbeeld</span><span id="mailSum"></span></div>
+    <div class="m-pre" id="mailPreview"></div>
+    <div class="err" id="mailErr" role="alert"></div>
+    <div class="m-act"><button class="btn" onclick="sendMail()">Mail openen</button><button class="btn sec" id="mailCopy" onclick="copyMail()">Kopieer</button></div>
+  </div>
+</dialog>
 
 <nav class="bottom-nav">
   <a href="tools.html"><span class="icon">🛠️</span>Tools</a>
@@ -148,7 +190,8 @@ function change(iso, delta) {
 function removeDay(iso) {
   if (!confirm(`${fmtDate(iso)} verwijderen (${days[iso]} interventies)?`)) return;
   delete days[iso];
-  save(); render();
+  delete mail.days[iso];
+  save(); saveMail(); render();
 }
 
 // Tapping the active sort button flips the direction
@@ -171,6 +214,7 @@ function render() {
     b.textContent = (by === 'date' ? '📅 Datum' : '🔢 Aantal') + (sort.by === by ? (sort.desc ? ' ↓' : ' ↑') : '');
   });
 
+  document.getElementById('mailOpen').disabled = !keys.length;
   const total = keys.reduce((s, k) => s + days[k], 0);
   document.getElementById('statDays').textContent = keys.length;
   document.getElementById('statTotal').textContent = total;
@@ -186,6 +230,118 @@ function render() {
       </div>
       <button class="del" onclick="removeDay('${k}')" aria-label="Dag verwijderen">🗑️</button>
     </div>`).join('') : '<div class="empty">Nog geen dagen. Kies een datum en tik op "+ Dag".</div>';
+}
+
+// ── VERGOEDING MAILEN ──
+const MAIL_TO = 'vrijwilligers@ambulancezorgasclepius.be';
+// mail: { name, days: { iso: { shift, type, custom } } } – type: basis | feest | custom
+let mail = { name: '', days: {} };
+try { mail = Object.assign(mail, JSON.parse(localStorage.getItem(KEY + 'Mail'))); } catch (e) {}
+let picked = new Set();
+
+// Vergoeding per dag = basisverloning + bedrag per rit
+const BASE_AMOUNT = 60, HOLIDAY_AMOUNT = 120, PER_RIDE = 5;
+// Wettelijke feestdagen in België
+function holidayName(iso) {
+  const fixed = { '01-01': 'Nieuwjaar', '05-01': 'Dag van de Arbeid', '07-21': 'Nationale feestdag', '08-15': 'O.L.V.-Hemelvaart', '11-01': 'Allerheiligen', '11-11': 'Wapenstilstand', '12-25': 'Kerstmis' };
+  if (fixed[iso.slice(5)]) return fixed[iso.slice(5)];
+  const y = +iso.slice(0, 4), a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const after = d => isoDate(new Date(y, Math.floor(n / 31) - 1, n % 31 + 1 + d));
+  return { [after(1)]: 'Paasmaandag', [after(39)]: 'O.H.-Hemelvaart', [after(50)]: 'Pinkstermaandag' }[iso] || '';
+}
+
+function saveMail() {
+  mail.name = document.getElementById('mailName').value;
+  try { localStorage.setItem(KEY + 'Mail', JSON.stringify(mail)); } catch (e) {}
+  updateMail();
+}
+function openMail() {
+  picked = new Set();
+  document.getElementById('mailName').value = mail.name;
+  document.getElementById('mailErr').textContent = '';
+  renderMailDays();
+  document.getElementById('mailDlg').showModal();
+}
+function renderMailDays() {
+  document.getElementById('mailDays').innerHTML = Object.keys(days).sort().reverse().map(k => {
+    const [y, m, d] = k.split('-').map(Number), v = mail.days[k] || {};
+    const label = new Date(y, m - 1, d).toLocaleDateString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short' });
+    const type = typeOf(k);
+    const opt = (value, text, sel) => `<option value="${value}"${value === sel ? ' selected' : ''}>${text}</option>`;
+    return `<div class="m-row${picked.has(k) ? ' on' : ''}" data-k="${k}">
+      <label class="m-top"><input type="checkbox"${picked.has(k) ? ' checked' : ''} onchange="pickMail('${k}', this.checked)"><span>${label}${holidayName(k) ? ' · ' + holidayName(k) : ''}<small class="m-calc"></small></span><b class="m-tot"></b></label>
+      <div class="m-opt">
+        <select aria-label="Basisverloning ${label}" onchange="setMail('${k}', 'type', this.value); renderMailDays()">${opt('basis', `Basis (${BASE_AMOUNT} €)`, type)}${opt('feest', `Feestdag (${HOLIDAY_AMOUNT} €)`, type)}${opt('custom', 'Custom', type)}</select>
+        ${type === 'custom' ? `<input type="text" inputmode="decimal" placeholder="€" aria-label="Eigen basisbedrag ${label}" oninput="setMail('${k}', 'custom', this.value)">` : ''}
+        <select class="sh" aria-label="Shift ${label}" onchange="setMail('${k}', 'shift', this.value)">${['', 'D', 'N', 'D+N'].map(s => opt(s, s || 'Shift', v.shift || '')).join('')}</select>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.m-opt input').forEach(i => i.value = (mail.days[i.closest('.m-row').dataset.k] || {}).custom || '');
+  updateMail();
+}
+function pickMail(k, on) {
+  on ? picked.add(k) : picked.delete(k);
+  document.querySelector(`.m-row[data-k="${k}"]`).classList.toggle('on', on);
+  updateMail();
+}
+function toggleAllMail() {
+  const all = Object.keys(days);
+  picked = new Set(picked.size === all.length ? [] : all);
+  renderMailDays();
+}
+function setMail(k, field, value) {
+  (mail.days[k] = mail.days[k] || {})[field] = value.trim();
+  saveMail();
+}
+// Herkende feestdagen staan standaard op 'feest', tenzij je zelf iets anders kiest
+const typeOf = k => (mail.days[k] || {}).type || (holidayName(k) ? 'feest' : 'basis');
+function baseOf(k) {
+  const type = typeOf(k);
+  if (type !== 'custom') return type === 'feest' ? HOLIDAY_AMOUNT : BASE_AMOUNT;
+  const a = ((mail.days[k] || {}).custom || '').replace(',', '.');
+  return /^\d+(\.\d{1,2})?$/.test(a) ? +a : null;
+}
+const amountOf = k => baseOf(k) === null ? null : baseOf(k) + days[k] * PER_RIDE;
+const euro = n => (n % 1 ? n.toFixed(2).replace('.', ',') : String(n));
+function mailBody() {
+  const name = mail.name.trim();
+  const lines = [...picked].sort().map(k => {
+    const [, m, d] = k.split('-').map(Number), s = (mail.days[k] || {}).shift, a = amountOf(k);
+    return `${d}/${m}${s ? ' ' + s : ''}: ${a === null ? '…' : euro(a)} euro`;
+  });
+  return ['Hey,', '', `Ik ben ${name || '…'}, ik stuur met betrekking tot de vrijwilligersvergoeding:`, '', ...(lines.length ? lines : ['…']), '', 'Met vriendelijke groet', name || '…'].join('\n');
+}
+function updateMail() {
+  document.querySelectorAll('.m-row').forEach(r => {
+    const k = r.dataset.k, b = baseOf(k), a = amountOf(k);
+    r.querySelector('.m-calc').textContent = `${b === null ? '…' : euro(b)} + ${days[k]} ${days[k] === 1 ? 'rit' : 'ritten'} × ${PER_RIDE}`;
+    r.querySelector('.m-tot').textContent = a === null ? '… €' : euro(a) + ' €';
+  });
+  document.getElementById('mailPreview').textContent = mailBody();
+  document.getElementById('mailSum').textContent = picked.size ? `Totaal ${euro([...picked].reduce((s, k) => s + (amountOf(k) || 0), 0))} euro` : '';
+  document.getElementById('mailAll').textContent = picked.size && picked.size === Object.keys(days).length ? 'Geen' : 'Alles';
+}
+function mailReady() {
+  const bad = [...picked].sort().filter(k => amountOf(k) === null).map(k => k.split('-').slice(1).reverse().map(Number).join('/'));
+  const msg = !mail.name.trim() ? 'Vul je naam in.' : !picked.size ? 'Kies minstens één dag.' : bad.length ? 'Vul een geldig custom bedrag in voor ' + bad.join(', ') + '.' : '';
+  document.getElementById('mailErr').textContent = msg;
+  return !msg;
+}
+function mailUrl() {
+  return `mailto:${MAIL_TO}?subject=${encodeURIComponent('Vrijwilligersvergoeding')}&body=${encodeURIComponent(mailBody().replace(/\n/g, '\r\n'))}`;
+}
+function sendMail() { if (mailReady()) location.href = mailUrl(); }
+async function copyMail() {
+  if (!mailReady()) return;
+  try {
+    await navigator.clipboard.writeText(mailBody());
+    document.getElementById('mailCopy').textContent = 'Gekopieerd';
+    setTimeout(() => document.getElementById('mailCopy').textContent = 'Kopieer', 1500);
+  } catch (e) { document.getElementById('mailErr').textContent = 'Kopiëren lukt niet in deze browser.'; }
 }
 
 document.getElementById('dateInput').value = isoDate(new Date());
